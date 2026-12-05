@@ -1,0 +1,50 @@
+# Studio Gama — Agendamento online
+
+MVP de agendamento para barbearia: área do cliente e painel do barbeiro, responsivo e mobile-first.
+
+## Como rodar
+
+Abra o `index.html` no navegador (clique duplo). Não precisa instalar nada nem subir servidor.
+
+A aplicação já abre com dados de exemplo: 6 serviços, horário de funcionamento, um bloqueio e cerca de 130 agendamentos gerados em torno da data de hoje.
+
+- **Cliente:** `index.html#/`
+- **Painel:** `index.html#/admin`, com o **PIN 1234**. Também dá para chegar pelo link "Área do barbeiro" no rodapé.
+
+## Funcionalidades
+
+**Cliente**
+- Catálogo com preço e duração, próximos horários livres, status "aberto agora", horário de funcionamento e contato.
+- Agendamento em 4 passos: serviço → data/horário → dados → confirmação. Gera um código e um link para avisar no WhatsApp.
+- "Meus agendamentos": busca pelo telefone, mostra próximos horários e histórico, e permite cancelar respeitando a antecedência mínima.
+
+**Painel**
+- Agenda por dia ou por semana, com indicadores (agendamentos, concluídos, faturado, próximo cliente), filtro por status e as ações concluir, cancelar, reabrir e WhatsApp.
+- Novo agendamento manual, para quem marca no balcão ou por telefone.
+- Clientes: lista montada a partir do histórico, com busca, ordenação, visitas, total gasto e histórico individual.
+- Serviços: criar, editar, ativar/desativar e remover.
+- Horários: expediente semanal com pausa, bloqueios (dia inteiro ou intervalo, com aviso de conflito) e regras do agendamento online.
+- Barbearia: endereço, contato e redes sociais, troca de PIN, backup em JSON e restauração dos dados de demonstração.
+
+## Estrutura
+
+```
+index.html
+css/styles.css            design tokens + componentes (mobile-first)
+js/core/                  utils (datas, máscara, template seguro), ícones, UI (modal/toast), roteador, layouts
+js/data/                  seed (dados fictícios), store (localStorage + regras), availability (cálculo de horários)
+js/views/client/          home, booking, my-bookings
+js/views/admin/           login, agenda, clients, services, hours, settings
+js/app.js                 registro de rotas
+```
+
+- Os módulos usam scripts clássicos com o namespace `window.SG`. Por isso o app funciona via `file://`, onde ES modules seriam bloqueados.
+- Todo HTML dinâmico passa pelo template `html```, que escapa o texto do usuário.
+- A disponibilidade é checada de novo no momento de confirmar, o que evita dois agendamentos no mesmo horário.
+- Abas abertas ao mesmo tempo (cliente e painel) se sincronizam pelo evento `storage`.
+
+## Limitações do MVP
+
+- Os dados ficam no navegador (localStorage). Cada dispositivo tem a sua própria base.
+- O PIN só protege a interface: não há autenticação real no servidor.
+- Para produção, o caminho seria trocar `js/data/store.js` por uma API, mantendo as mesmas funções.
