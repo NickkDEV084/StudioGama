@@ -11,15 +11,15 @@ SG.seed = (() => {
   const SCHEMA_VERSION = 1;
 
   const settings = () => ({
-    name: 'Studio Gama',
-    tagline: 'Barbearia clássica com atendimento de verdade.',
+    name: 'Gama Estúdio',
+    tagline: 'Barbearia · 55 da Cohab',
     about:
-      'Cortes precisos, barba bem feita e um ambiente para você relaxar. Agende em menos de um minuto e chegue só na hora.',
+      'Corte na régua, barba alinhada e um estúdio pensado pra você se sentir em casa. Escolha o serviço, o horário e pronto: é só chegar.',
     address: 'Rua das Palmeiras, 245 — Centro, São Paulo/SP',
     phone: '(11) 3456-7890',
     whatsapp: '(11) 98765-4321',
     email: 'contato@studiogama.com.br',
-    instagram: 'studiogama.barber',
+    instagram: 'ogamaestudio',
     facebook: 'studiogamabarbearia',
     adminPin: '1234',
     slotInterval: 30, // minutos entre horários ofertados

@@ -68,6 +68,16 @@ SG.views.home = (() => {
       </ul>`;
   }
 
+  // Faixa animada com os nomes dos serviços (o grupo é duplicado para o loop ficar contínuo)
+  const marquee = (services) => {
+    const group = (hidden) => html`
+      <div class="marquee__group" ${hidden ? html`aria-hidden="true"` : ''}>
+        ${services.map((svc) => html`<span class="marquee__item">${svc.name}</span>`)}
+        ${services.map((svc) => html`<span class="marquee__item">${svc.name}</span>`)}
+      </div>`;
+    return html`<div class="marquee"><div class="marquee__track">${group(false)}${group(true)}</div></div>`;
+  };
+
   function render(el) {
     const s = SG.store.getSettings();
     const services = SG.store.getServices();
@@ -77,16 +87,24 @@ SG.views.home = (() => {
     el.innerHTML = html`
       <section class="hero">
         <div class="container hero__inner">
-          <span class="status-pill ${status.open ? 'is-open' : ''}"><span class="dot"></span>${status.label}</span>
-          <h1 class="hero__title">${s.name}</h1>
-          <p class="hero__subtitle">${s.tagline}</p>
-          <p class="hero__about">${s.about}</p>
-          <div class="hero__actions">
-            <a class="btn btn--accent btn--lg" href="#/agendar">${icon('calendar')} Agendar horário</a>
-            <a class="btn btn--outline-light btn--lg" href="#/meus-agendamentos">Meus agendamentos</a>
+          <div class="hero__content">
+            <span class="status-pill ${status.open ? 'is-open' : ''}"><span class="dot"></span>${status.label}</span>
+            <h1 class="hero__title">${s.name}<sup>®</sup></h1>
+            <p class="hero__subtitle">${s.tagline}</p>
+            <p class="hero__about">${s.about}</p>
+            <div class="hero__actions">
+              <a class="btn btn--accent btn--lg" href="#/agendar">${icon('calendar')} Agendar horário</a>
+              <a class="btn btn--outline-light btn--lg" href="#/meus-agendamentos">Meus agendamentos</a>
+            </div>
           </div>
+          <figure class="hero__media">
+            <img src="assets/barbeiro.jpg" alt="Profissional do ${s.name} sentado na cadeira do estúdio" width="664" height="890" />
+            <figcaption class="hero__tag">Barbearia</figcaption>
+          </figure>
         </div>
       </section>
+
+      ${services.length ? marquee(services) : ''}
 
       <section class="section container" id="servicos">
         <div class="section__head">

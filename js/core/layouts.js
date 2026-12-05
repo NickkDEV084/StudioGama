@@ -11,7 +11,7 @@ SG.layouts = (() => {
 
   const brand = (settings, href = '#/') => html`
     <a class="brand" href="${href}">
-      <span class="brand__mark">${icon('scissors')}</span>
+      <span class="brand__mark" aria-hidden="true">G<sup>®</sup></span>
       <span class="brand__name">${settings.name}</span>
     </a>`;
 
