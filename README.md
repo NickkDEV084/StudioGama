@@ -36,12 +36,21 @@ js/data/                  seed (dados fictícios), store (localStorage + regras)
 js/views/client/          home, booking, my-bookings
 js/views/admin/           login, agenda, clients, services, hours, settings
 js/app.js                 registro de rotas
+tests/                    testes das regras de horário (abrir tests/index.html)
 ```
 
 - Os módulos usam scripts clássicos com o namespace `window.SG`. Por isso o app funciona via `file://`, onde ES modules seriam bloqueados.
 - Todo HTML dinâmico passa pelo template `html```, que escapa o texto do usuário.
 - A disponibilidade é checada de novo no momento de confirmar, o que evita dois agendamentos no mesmo horário.
 - Abas abertas ao mesmo tempo (cliente e painel) se sincronizam pelo evento `storage`.
+
+## Testes
+
+Abra `tests/index.html` no navegador (clique duplo). Os testes rodam sozinhos e a página mostra o resultado, sem instalar nada.
+
+- Cobrem as regras de `js/data/availability.js` e as partes de `js/data/store.js` que criam, reativam e cancelam agendamentos.
+- Usam relógio e dados simulados: a agenda salva no navegador não é lida nem alterada.
+- "Falhou" indica uma regra que parou de funcionar. "Falha conhecida" é um problema já relatado e ainda não corrigido. Quando ele for corrigido, a página avisa para trocar `falhaConhecida` por `teste` em `tests/regras-horario.test.js`.
 
 ## Limitações do MVP
 
