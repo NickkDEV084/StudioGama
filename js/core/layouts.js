@@ -44,8 +44,8 @@ SG.layouts = (() => {
               <p class="site-footer__tagline">${s.tagline}</p>
             </div>
             <ul class="site-footer__list">
-              <li>${icon('pin')} ${s.address}</li>
-              <li>${icon('phone')} ${s.phone}</li>
+              ${s.address ? html`<li>${icon('pin')} ${s.address}</li>` : ''}
+              ${s.phone ? html`<li>${icon('phone')} ${s.phone}</li>` : ''}
               ${s.whatsapp ? html`<li><a href="${whatsappLink(s.whatsapp)}" target="_blank" rel="noopener">${icon('whatsapp')} WhatsApp ${s.whatsapp}</a></li>` : ''}
               ${s.instagram ? html`<li><a href="https://instagram.com/${s.instagram}" target="_blank" rel="noopener">${icon('instagram')} @${s.instagram}</a></li>` : ''}
             </ul>

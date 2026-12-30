@@ -23,7 +23,12 @@ SG.store = (() => {
       persist();
     }
     // Garante novas chaves de configuração em dados antigos.
-    state.settings = { ...SG.seed.create().settings, ...state.settings };
+    const defaults = SG.seed.create().settings;
+    state.settings = { ...defaults, ...state.settings };
+    // Troca só os contatos fictícios antigos; o que foi editado no painel fica como está.
+    Object.entries(SG.seed.OLD_CONTACTS).forEach(([key, old]) => {
+      if (state.settings[key] === old) state.settings[key] = defaults[key];
+    });
   }
 
   function persist() {

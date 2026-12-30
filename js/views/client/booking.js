@@ -196,7 +196,7 @@ SG.views.booking = (() => {
           <div class="ticket__row"><span>Data</span><strong>${formatDateLong(a.date)}</strong></div>
           <div class="ticket__row"><span>Horário</span><strong>${a.time}</strong></div>
           <div class="ticket__row"><span>Valor</span><strong>${money(a.price)}</strong></div>
-          <div class="ticket__row"><span>Local</span><strong>${s.address}</strong></div>
+          ${s.address ? html`<div class="ticket__row"><span>Local</span><strong>${s.address}</strong></div>` : ''}
         </div>
         <div class="success__actions">
           ${s.whatsapp ? html`<a class="btn btn--whatsapp" href="${whatsappLink(s.whatsapp, msg)}" target="_blank" rel="noopener">${icon('whatsapp')} Avisar no WhatsApp</a>` : ''}

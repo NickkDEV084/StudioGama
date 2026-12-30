@@ -45,6 +45,7 @@ js/app.js                 registro de rotas
 
 ## Limitações do MVP
 
+- Só o WhatsApp está confirmado. Endereço, telefone, e-mail e redes sociais ficam escondidos até serem preenchidos no painel (Barbearia) ou em `js/data/seed.js`.
 - Os dados ficam no navegador (localStorage). Cada dispositivo tem a sua própria base.
 - O PIN só protege a interface: não há autenticação real no servidor.
 - Para produção, o caminho seria trocar `js/data/store.js` por uma API, mantendo as mesmas funções.

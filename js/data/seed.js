@@ -15,18 +15,29 @@ SG.seed = (() => {
     tagline: 'Barbearia · 55 da Cohab',
     about:
       'Corte na régua, barba alinhada e um estúdio pensado pra você se sentir em casa. Escolha o serviço, o horário e pronto: é só chegar.',
-    address: 'Rua das Palmeiras, 245 — Centro, São Paulo/SP',
-    phone: '(11) 3456-7890',
-    whatsapp: '(11) 98765-4321',
-    email: 'contato@studiogama.com.br',
-    instagram: 'ogamaestudio',
-    facebook: 'studiogamabarbearia',
+    // Contatos vazios ainda não foram confirmados e ficam escondidos no site.
+    address: '',
+    phone: '',
+    whatsapp: '(81) 98469-0813',
+    email: '',
+    instagram: '',
+    facebook: '',
     adminPin: '1234',
     slotInterval: 30, // minutos entre horários ofertados
     bookingWindowDays: 21, // até quantos dias à frente o cliente pode agendar
     minAdvanceMinutes: 30, // antecedência mínima para agendar no mesmo dia
     cancelMinHours: 2, // antecedência mínima para o cliente cancelar online
   });
+
+  /** Contatos fictícios das versões antigas, trocados ao carregar dados já salvos. */
+  const OLD_CONTACTS = {
+    address: 'Rua das Palmeiras, 245 — Centro, São Paulo/SP',
+    phone: '(11) 3456-7890',
+    whatsapp: '(11) 98765-4321',
+    email: 'contato@studiogama.com.br',
+    instagram: 'ogamaestudio',
+    facebook: 'studiogamabarbearia',
+  };
 
   const services = () => [
     {
@@ -211,5 +222,5 @@ SG.seed = (() => {
     };
   };
 
-  return { create, SCHEMA_VERSION };
+  return { create, SCHEMA_VERSION, OLD_CONTACTS };
 })();

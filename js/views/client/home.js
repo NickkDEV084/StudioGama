@@ -135,10 +135,13 @@ SG.views.home = (() => {
           ${hoursTable()}
         </div>
         <div class="card">
-          <h3 class="card__title">${icon('pin')} Onde estamos</h3>
-          <p>${s.address}</p>
-          <a class="btn btn--ghost btn--sm" href="${mapsUrl}" target="_blank" rel="noopener">${icon('external')} Abrir no mapa</a>
-          <h3 class="card__title mt">${icon('phone')} Contato</h3>
+          ${s.address
+            ? html`
+                <h3 class="card__title">${icon('pin')} Onde estamos</h3>
+                <p>${s.address}</p>
+                <a class="btn btn--ghost btn--sm" href="${mapsUrl}" target="_blank" rel="noopener">${icon('external')} Abrir no mapa</a>`
+            : ''}
+          <h3 class="card__title ${s.address ? 'mt' : ''}">${icon('phone')} Contato</h3>
           <div class="contact-links">
             ${s.whatsapp ? html`<a class="contact-link" href="${whatsappLink(s.whatsapp, `Olá, ${s.name}!`)}" target="_blank" rel="noopener">${icon('whatsapp')} ${s.whatsapp}</a>` : ''}
             ${s.phone ? html`<a class="contact-link" href="tel:${SG.utils.digits(s.phone)}">${icon('phone')} ${s.phone}</a>` : ''}
