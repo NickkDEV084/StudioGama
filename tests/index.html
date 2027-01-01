@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Testes das regras de horário</title>
+    <style>
+      body { font: 16px/1.5 system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px 16px; color: #1c1c1c; background: #fff; }
+      h1 { font-size: 1.5rem; margin: 0 0 4px; }
+      h2 { font-size: 1.1rem; margin: 28px 0 8px; }
+      #resumo { padding: 12px 16px; border-radius: 8px; font-weight: 600; background: #eee; }
+      #resumo.ok { background: #dff3e3; }
+      #resumo.erro { background: #fbdcdc; }
+      #resumo.atencao { background: #fdf0d2; }
+      ul { list-style: none; margin: 0; padding: 0; }
+      li { padding: 8px 0; border-bottom: 1px solid #e4e4e4; }
+      .marca { font-weight: 700; margin-right: 6px; }
+      .passou .marca { color: #17692c; }
+      .falhou .marca { color: #a81616; }
+      .conhecida .marca, .corrigida .marca { color: #855000; }
+      .detalhe { display: block; color: #555; font-size: 0.9rem; overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body>
+    <h1>Testes das regras de horário</h1>
+    <p>Estes testes usam relógio e dados simulados. A agenda salva neste navegador não é lida nem alterada.</p>
+    <p id="resumo" role="status">Executando…</p>
+    <div id="resultados"></div>
+
+    <!-- O ambiente simulado precisa vir antes dos arquivos do site. -->
+    <script src="ambiente.js"></script>
+    <script src="../js/core/utils.js"></script>
+    <script src="../js/data/seed.js"></script>
+    <script src="../js/data/store.js"></script>
+    <script src="../js/data/availability.js"></script>
+    <script src="regras-horario.test.js"></script>
+    <script>
+      SGTestes.executar();
+    </script>
+  </body>
+</html>

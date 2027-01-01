@@ -41,10 +41,11 @@ SG.utils = (() => {
     if (dateISO !== today) return dateISO < today;
     return timeToMin(time) <= nowMinutes();
   };
+  /** Minutos completos que faltam (arredonda para baixo: 1h59min40s conta como 119). */
   const minutesUntil = (dateISO, time) => {
     const target = parseISODate(dateISO);
     target.setMinutes(timeToMin(time));
-    return Math.round((target - new Date()) / 60000);
+    return Math.floor((target - new Date()) / 60000);
   };
 
   const WEEKDAYS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
