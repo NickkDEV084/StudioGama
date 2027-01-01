@@ -318,6 +318,8 @@ SG.views.booking = (() => {
           localStorage.setItem(CLIENT_KEY, JSON.stringify({ name: st.name, phone: st.phone }));
           st.result = appt;
           go(5);
+          // Salvar redesenha a tela e restaura a rolagem antiga; volta ao topo depois disso.
+          setTimeout(() => rootEl.scrollIntoView({ behavior: 'smooth', block: 'start' }));
           SG.ui.toast('Horário reservado com sucesso!');
         } catch (err) {
           st.time = null;

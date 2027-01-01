@@ -2656,6 +2656,23 @@ textarea.input {
   .modal {
     max-height: 92dvh;
   }
+
+  /* Horários: os campos encolhem em vez de estourar a tela */
+  .hours-row__fields label {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+  .hours-row__fields .input {
+    min-width: 0;
+    padding-inline: 8px;
+  }
+}
+
+/* Tablets estreitos: quatro campos de horário por linha não cabem */
+@media (min-width: 600px) and (max-width: 699px) {
+  .hours-row__fields {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* Até 599px: celulares */
@@ -2678,9 +2695,9 @@ textarea.input {
     position: relative;
   }
   .service-card__meta {
-    flex-wrap: wrap;
-    align-content: center;
-    gap: 0 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
     min-height: 44px;
     padding-right: 92px;
   }
@@ -2729,12 +2746,13 @@ textarea.input {
   .step-actions {
     flex-wrap: wrap-reverse;
   }
-  .step-actions .btn {
+  .step-actions .btn,
+  .step-actions .btn:last-child {
     flex: 1;
     max-width: none;
   }
   /* "Confirmar agendamento" ocupa a linha toda, com "Voltar" embaixo */
-  .step-actions .btn--lg {
+  .step-actions .btn--lg:last-child {
     flex-basis: 100%;
     padding-inline: 12px;
     letter-spacing: 0.04em;
@@ -2801,16 +2819,6 @@ textarea.input {
     bottom: 22px;
   }
 
-  /* Horários: os campos encolhem em telas de 320px em vez de estourar */
-  .hours-row__fields label {
-    grid-template-columns: minmax(0, 1fr);
-    min-width: 0;
-  }
-  .hours-row__fields .input {
-    min-width: 0;
-    padding-inline: 8px;
-  }
-
   /* Serviços: interruptor na linha das ações, descrição inteira */
   .svc-admin {
     grid-template-columns: auto minmax(0, 1fr);
@@ -2825,7 +2833,7 @@ textarea.input {
 
 /* Até 359px: celulares muito estreitos */
 @media (max-width: 359px) {
-  .step-actions .btn--lg {
+  .step-actions .btn--lg:last-child {
     letter-spacing: 0;
   }
   .date-nav {
