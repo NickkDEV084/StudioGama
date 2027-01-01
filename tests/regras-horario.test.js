@@ -6,7 +6,7 @@
  * com a agenda vazia e as regras padrão de js/data/seed.js.
  */
 (() => {
-  const { relogio, igual, recusa, antesDeCada, grupo, teste, falhaConhecida } = SGTestes;
+  const { relogio, igual, recusa, antesDeCada, grupo, teste } = SGTestes;
   const { store, availability } = SG;
 
   const HOJE = '2027-06-01'; // terça
@@ -75,8 +75,15 @@
       mudarHoje({ breakStart: '', breakEnd: '' });
       igual([livres(HOJE).includes('12:00'), livres(HOJE).includes('12:30')], [true, true]);
     });
-    falhaConhecida('A gravação recusa um horário fora da grade, como 10:37', () => {
-      recusa(() => reservar(AMANHA, '10:37'), '');
+    teste('A gravação pelo site recusa um horário fora da grade, como 10:37', () => {
+      recusa(() => reservar(AMANHA, '10:37'), INDISPONIVEL);
+    });
+    teste('Mudar a grade não impede reativar uma reserva antiga pelo painel', () => {
+      const a = reservar(AMANHA, '10:30');
+      store.setStatus(a.id, 'cancelled');
+      store.updateSettings({ slotInterval: 60 });
+      recusa(() => reservar(AMANHA, '10:30'), INDISPONIVEL);
+      igual(store.setStatus(a.id, 'confirmed').status, 'confirmed');
     });
   });
 
@@ -101,11 +108,16 @@
       igual(livres('2027-05-31'), []);
       recusa(() => reservar('2027-05-31', '10:00'), INDISPONIVEL);
     });
-    falhaConhecida('O cliente consegue escolher o 21º dia à frente (22/06)', () => {
+    teste('O cliente consegue escolher e reservar o 21º dia à frente (22/06)', () => {
       igual(availability.getBookableDays(30).some((d) => d.iso === '2027-06-22'), true);
+      igual(reservar('2027-06-22', '10:00').date, '2027-06-22');
     });
-    falhaConhecida('A gravação recusa uma reserva 90 dias à frente pelo site', () => {
-      recusa(() => reservar('2027-08-30', '10:00'), '');
+    teste('A gravação recusa reservas do site além do limite', () => {
+      recusa(() => reservar('2027-06-23', '10:00'), INDISPONIVEL);
+      recusa(() => reservar('2027-08-30', '10:00'), INDISPONIVEL);
+    });
+    teste('O painel pode marcar além do limite', () => {
+      igual(reservar('2027-08-30', '10:00', 30, { source: 'balcao' }).date, '2027-08-30');
     });
   });
 
@@ -219,7 +231,7 @@
       const a = reservar(AMANHA, '10:00');
       recusa(() => cancelar(a, '11911111111'), 'não encontrado');
     });
-    falhaConhecida('Faltando 1 h 59 min 40 s, o cancelamento é recusado', () => {
+    teste('Faltando 1 h 59 min 40 s, o cancelamento é recusado', () => {
       const a = reservar(HOJE, '15:00');
       relogio(HOJE, '13:00:20');
       igual(store.canClientCancel(a), false);
@@ -247,10 +259,29 @@
       relogio(HOJE, '10:00');
       igual(aviso(), { open: false, label: 'Fechado · abre amanhã às 09:00' });
     });
-    falhaConhecida('Durante um bloqueio parcial, não mostra "Aberto agora"', () => {
+    teste('Durante um bloqueio parcial, mostra quando volta', () => {
+      bloquear(HOJE, '10:00', '11:00');
+      relogio(HOJE, '10:30');
+      igual(aviso(), { open: false, label: 'Em pausa · volta às 11:00' });
+      relogio(HOJE, '11:00');
+      igual(aviso(), { open: true, label: 'Aberto agora · até 18:00' });
+    });
+    teste('Bloqueio encostado na pausa conta como uma parada só', () => {
       bloquear(HOJE, '10:00', '12:00');
       relogio(HOJE, '10:30');
-      igual(aviso().open, false);
+      igual(aviso().label, 'Em pausa · volta às 13:00');
+    });
+    teste('Bloqueio na abertura adia o horário anunciado', () => {
+      bloquear(HOJE, '09:00', '10:00');
+      igual(aviso().label, 'Abre hoje às 10:00');
+      bloquear(AMANHA, '09:00', '11:00');
+      relogio(HOJE, '18:00');
+      igual(aviso().label, 'Fechado · abre amanhã às 11:00');
+    });
+    teste('Bloqueio até o fim do expediente aparece como fechado', () => {
+      bloquear(HOJE, '15:00', '18:00');
+      relogio(HOJE, '15:30');
+      igual(aviso(), { open: false, label: 'Fechado · abre amanhã às 09:00' });
     });
   });
 })();

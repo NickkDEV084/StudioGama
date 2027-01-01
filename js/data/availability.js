@@ -59,26 +59,31 @@ SG.availability = (() => {
     return slots;
   }
 
+  const bookingWindow = () => Number(SG.store.getSettings().bookingWindowDays) || 21;
+  /** Último dia que o cliente pode agendar: hoje + bookingWindowDays. */
+  const lastBookableDate = () => toISODate(addDays(new Date(), bookingWindow()));
+
+  /**
+   * Valida um horário específico. Pelo site, só vale o que a tela oferece
+   * (grade, antecedência e limite de dias). O painel (ignoreAdvance) pode
+   * usar qualquer horário livre dentro do expediente.
+   */
   function isSlotAvailable(dateISO, time, durationMin, opts = {}) {
+    if (!opts.ignoreAdvance) {
+      return dateISO <= lastBookableDate() && getAvailableSlots(dateISO, durationMin, opts).includes(time);
+    }
     const schedule = getDaySchedule(dateISO);
     if (!schedule) return false;
     const s = timeToMin(time);
     if (s < timeToMin(schedule.start) || s + durationMin > timeToMin(schedule.end)) return false;
-    if (!opts.ignoreAdvance) {
-      const settings = SG.store.getSettings();
-      const today = todayISO();
-      if (dateISO < today) return false;
-      if (dateISO === today && s < nowMinutes() + (Number(settings.minAdvanceMinutes) || 0)) return false;
-    }
     return !overlaps(s, s + durationMin, busyRanges(dateISO, schedule, opts.ignoreId));
   }
 
-  /** Próximos dias dentro da janela de agendamento, com contagem de horários livres. */
+  /** De hoje até o último dia da janela de agendamento, com os horários livres de cada dia. */
   function getBookableDays(durationMin) {
-    const settings = SG.store.getSettings();
-    const total = Number(settings.bookingWindowDays) || 21;
+    const total = bookingWindow();
     const days = [];
-    for (let i = 0; i < total; i++) {
+    for (let i = 0; i <= total; i++) {
       const iso = toISODate(addDays(new Date(), i));
       const schedule = getDaySchedule(iso);
       const slots = schedule ? getAvailableSlots(iso, durationMin) : [];
@@ -87,25 +92,39 @@ SG.availability = (() => {
     return days;
   }
 
+  /**
+   * Primeiro minuto de atendimento a partir de `from`, pulando pausa e
+   * bloqueios, ou null se não houver mais atendimento no dia.
+   */
+  function nextOpenMinute(schedule, from) {
+    const closed = schedule.blocks.map((b) => [timeToMin(b.start), timeToMin(b.end)]);
+    if (schedule.breakStart && schedule.breakEnd) {
+      closed.push([timeToMin(schedule.breakStart), timeToMin(schedule.breakEnd)]);
+    }
+    let m = Math.max(from, timeToMin(schedule.start));
+    let range;
+    while ((range = closed.find(([s, e]) => m >= s && m < e))) m = range[1];
+    return m < timeToMin(schedule.end) ? m : null;
+  }
+
   /** Status "aberto agora" para a página inicial. */
   function openNowInfo() {
     const today = todayISO();
     const schedule = getDaySchedule(today);
     const now = nowMinutes();
-    if (schedule) {
-      const s = timeToMin(schedule.start);
-      const e = timeToMin(schedule.end);
-      const inBreak = schedule.breakStart && now >= timeToMin(schedule.breakStart) && now < timeToMin(schedule.breakEnd);
-      if (now >= s && now < e && !inBreak) return { open: true, label: `Aberto agora · até ${schedule.end}` };
-      if (inBreak) return { open: false, label: `Em pausa · volta às ${schedule.breakEnd}` };
-      if (now < s) return { open: false, label: `Abre hoje às ${schedule.start}` };
+    const next = schedule && nextOpenMinute(schedule, now);
+    if (schedule && next !== null) {
+      if (next === now) return { open: true, label: `Aberto agora · até ${schedule.end}` };
+      if (now < timeToMin(schedule.start)) return { open: false, label: `Abre hoje às ${minToTime(next)}` };
+      return { open: false, label: `Em pausa · volta às ${minToTime(next)}` };
     }
     for (let i = 1; i <= 7; i++) {
       const iso = toISODate(addDays(new Date(), i));
       const sch = getDaySchedule(iso);
-      if (sch) {
+      const opens = sch && nextOpenMinute(sch, 0);
+      if (sch && opens !== null) {
         const label = i === 1 ? 'amanhã' : SG.utils.WEEKDAYS[parseISODate(iso).getDay()].toLowerCase();
-        return { open: false, label: `Fechado · abre ${label} às ${sch.start}` };
+        return { open: false, label: `Fechado · abre ${label} às ${minToTime(opens)}` };
       }
     }
     return { open: false, label: 'Fechado' };
