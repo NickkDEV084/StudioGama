@@ -237,7 +237,11 @@ SG.store = (() => {
   }
 
   /* ---------- Utilitários de dados ---------- */
-  const exportData = () => JSON.stringify(state, null, 2);
+  /** Backup sem o PIN, porque o arquivo costuma ser enviado ou guardado fora do aparelho. */
+  const exportData = () => {
+    const { adminPin, pinChangedAt, ...settings } = state.settings;
+    return JSON.stringify({ ...state, settings }, null, 2);
+  };
   const reset = () => {
     state = SG.seed.create();
     commit();
