@@ -198,6 +198,7 @@ SG.views.booking = (() => {
           <div class="ticket__row"><span>Valor</span><strong>${money(a.price)}</strong></div>
           ${s.address ? html`<div class="ticket__row"><span>Local</span><strong>${s.address}</strong></div>` : ''}
         </div>
+        <p class="muted small">Guarde o código: ele é pedido para cancelar pelo site.</p>
         <div class="success__actions">
           ${s.whatsapp ? html`<a class="btn btn--whatsapp" href="${whatsappLink(s.whatsapp, msg)}" target="_blank" rel="noopener">${icon('whatsapp')} Avisar no WhatsApp</a>` : ''}
           <a class="btn btn--ghost" href="#/meus-agendamentos">Ver meus agendamentos</a>

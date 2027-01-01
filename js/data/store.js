@@ -189,11 +189,15 @@ SG.store = (() => {
     return SG.utils.minutesUntil(appt.date, appt.time) >= limit;
   }
 
-  function cancelByClient(id, phone) {
+  /** Exige o código da reserva: o telefone de outra pessoa é fácil de descobrir. */
+  function cancelByClient(id, phone, code) {
     const appt = getAppointment(id);
     if (!appt || digits(appt.clientPhone) !== digits(phone)) throw new Error('Agendamento não encontrado.');
     if (!canClientCancel(appt)) {
       throw new Error(`Cancelamentos online só até ${state.settings.cancelMinHours}h antes. Fale conosco pelo WhatsApp.`);
+    }
+    if (String(code || '').trim().toUpperCase() !== appt.code) {
+      throw new Error('Código incorreto. Confira o código recebido ao agendar.');
     }
     return setStatus(id, 'cancelled', { cancelledBy: 'client' });
   }
