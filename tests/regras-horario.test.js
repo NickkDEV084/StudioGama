@@ -199,7 +199,7 @@
   });
 
   grupo('Cancelamento pelo site', () => {
-    const cancelar = (a, telefone = '(11) 90000-0000') => store.cancelByClient(a.id, telefone);
+    const cancelar = (a, telefone = '(11) 90000-0000') => store.cancelByClient(a.id, telefone, a.code);
 
     teste('Com exatamente 2 h de antecedência, o cliente cancela', () => {
       const a = reservar(HOJE, '15:00');
