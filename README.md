@@ -39,6 +39,7 @@ js/app.js                 registro de rotas
 ```
 
 - Os módulos usam scripts clássicos com o namespace `window.SG`. Por isso o app funciona via `file://`, onde ES modules seriam bloqueados.
+- O `index.html` tem uma política de segurança (CSP): scripts e estilos escritos direto no HTML são bloqueados. Código novo vai em arquivo `.js` ou `.css`, e um serviço externo novo precisa ser liberado nela.
 - Todo HTML dinâmico passa pelo template `html```, que escapa o texto do usuário.
 - A disponibilidade é checada de novo no momento de confirmar, o que evita dois agendamentos no mesmo horário.
 - Abas abertas ao mesmo tempo (cliente e painel) se sincronizam pelo evento `storage`.
