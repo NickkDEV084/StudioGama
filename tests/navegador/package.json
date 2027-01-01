@@ -1,0 +1,14 @@
+{
+  "name": "studiogama-testes",
+  "private": true,
+  "description": "Testes do site no navegador. O site em si não precisa de instalação.",
+  "scripts": {
+    "preparar": "playwright install chromium",
+    "test": "playwright test --project=computador --project=celular",
+    "test:todos": "playwright test",
+    "relatorio": "playwright show-report relatorio"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
