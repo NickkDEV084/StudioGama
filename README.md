@@ -42,6 +42,7 @@ js/app.js                 registro de rotas
 - Todo HTML dinâmico passa pelo template `html```, que escapa o texto do usuário.
 - A disponibilidade é checada de novo no momento de confirmar, o que evita dois agendamentos no mesmo horário.
 - Abas abertas ao mesmo tempo (cliente e painel) se sincronizam pelo evento `storage`.
+- Se o navegador não conseguir salvar, a mudança é desfeita e a tela mostra um aviso. Nome e observações têm limite de tamanho (`LIMITS` em `js/data/store.js`).
 
 ## Limitações do MVP
 

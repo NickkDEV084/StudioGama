@@ -153,7 +153,7 @@ SG.views.adminAgenda = (() => {
           </div>
           <label class="field">
             <span class="field__label">Nome do cliente</span>
-            <input class="input" name="clientName" list="client-names" autocomplete="off" placeholder="Nome" />
+            <input class="input" name="clientName" list="client-names" autocomplete="off" maxlength="${SG.store.LIMITS.name}" placeholder="Nome" />
             <datalist id="client-names">${clients.map((c) => html`<option value="${c.name}">${c.phone}</option>`)}</datalist>
           </label>
           <label class="field">
@@ -162,7 +162,7 @@ SG.views.adminAgenda = (() => {
           </label>
           <label class="field">
             <span class="field__label">Observações</span>
-            <input class="input" name="notes" placeholder="Opcional" />
+            <input class="input" name="notes" maxlength="${SG.store.LIMITS.notes}" placeholder="Opcional" />
           </label>
           <p class="form-error" hidden></p>
           <div class="modal__actions">

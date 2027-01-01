@@ -18,6 +18,8 @@ SG.ui = (() => {
       wrap.setAttribute('aria-live', 'polite');
       document.body.appendChild(wrap);
     }
+    // O mesmo aviso não aparece duas vezes ao mesmo tempo.
+    if (type === 'error' && [...wrap.children].some((t) => t.textContent.trim() === message)) return;
     const el = document.createElement('div');
     el.className = `toast toast--${type}`;
     const ic = type === 'error' ? 'alert' : type === 'info' ? 'sparkle' : 'checkCircle';

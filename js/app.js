@@ -16,5 +16,8 @@
   r('/admin/horarios', 'adminHours', { layout: 'admin', auth: true });
   r('/admin/barbearia', 'adminSettings', { layout: 'admin', auth: true });
 
+  // Toda falha ao salvar gera aviso, mesmo nas telas que não tratam o erro.
+  SG.store.onSaveError((error) => SG.ui.toast(error.message, 'error'));
+
   SG.router.start();
 })();
