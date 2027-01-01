@@ -73,6 +73,9 @@ SG.ui = (() => {
     return close;
   }
 
+  const closeModals = () =>
+    document.querySelectorAll('.modal-backdrop .modal__header [data-close]').forEach((b) => b.click());
+
   /** Diálogo de confirmação que resolve true/false. */
   function confirm({ title = 'Tem certeza?', message = '', confirmLabel = 'Confirmar', danger = false } = {}) {
     return new Promise((resolve) => {
@@ -119,5 +122,5 @@ SG.ui = (() => {
       ${action}
     </div>`;
 
-  return { toast, modal, confirm, statusBadge, empty, STATUS };
+  return { toast, modal, closeModals, confirm, statusBadge, empty, STATUS };
 })();

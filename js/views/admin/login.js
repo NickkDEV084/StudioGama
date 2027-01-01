@@ -27,7 +27,8 @@ SG.views.adminLogin = (() => {
     form.pin.focus();
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (SG.auth.login(form.pin.value)) {
+      const result = SG.auth.login(form.pin.value);
+      if (result.ok) {
         SG.ui.toast('Bem-vindo de volta!');
         ctx.refresh();
       } else {
@@ -35,7 +36,7 @@ SG.views.adminLogin = (() => {
         form.classList.remove('shake');
         void form.offsetWidth; // reinicia a animação
         form.classList.add('shake');
-        SG.ui.toast('PIN incorreto.', 'error');
+        SG.ui.toast(result.message, 'error');
       }
     });
   }

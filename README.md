@@ -47,5 +47,5 @@ js/app.js                 registro de rotas
 
 - Só o WhatsApp está confirmado. Endereço, telefone, e-mail e redes sociais ficam escondidos até serem preenchidos no painel (Barbearia) ou em `js/data/seed.js`.
 - Os dados ficam no navegador (localStorage). Cada dispositivo tem a sua própria base.
-- O PIN só protege a interface: não há autenticação real no servidor.
+- O PIN só protege a interface: não há autenticação real no servidor. Ele trava por 30 s após 5 erros seguidos (até 5 min), a sessão termina após 30 min sem uso ou quando o PIN é trocado, e o backup sai sem o PIN. Mesmo assim, quem abre as ferramentas do navegador alcança os dados locais.
 - Para produção, o caminho seria trocar `js/data/store.js` por uma API, mantendo as mesmas funções.
