@@ -11,7 +11,7 @@ SG.store = (() => {
   const listeners = new Set();
   const saveErrorListeners = new Set();
   let state = null;
-  let saved = null; // último conteúdo gravado com sucesso
+  let saved = null; // último estado bom, para desfazer uma gravação que falhou
   /** Tamanho máximo dos textos digitados em um agendamento. */
   const LIMITS = { name: 80, notes: 300 };
 
@@ -22,10 +22,9 @@ SG.store = (() => {
     } catch (e) {
       state = null;
     }
-    saved = JSON.stringify(state);
     if (!state || state.version !== SG.seed.SCHEMA_VERSION) {
       state = SG.seed.create();
-      if (!persist()) saved = JSON.stringify(state);
+      persist();
     }
     // Garante novas chaves de configuração em dados antigos.
     const defaults = SG.seed.create().settings;
@@ -34,6 +33,7 @@ SG.store = (() => {
     Object.entries(SG.seed.OLD_CONTACTS).forEach(([key, old]) => {
       if (state.settings[key] === old) state.settings[key] = defaults[key];
     });
+    saved = JSON.stringify(state);
   }
 
   function persist() {
