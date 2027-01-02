@@ -16,7 +16,7 @@ A aplicação já abre com dados de exemplo: 6 serviços, horário de funcioname
 **Cliente**
 - Catálogo com preço e duração, próximos horários livres, status "aberto agora", horário de funcionamento e contato.
 - Agendamento em 4 passos: serviço → data/horário → dados → confirmação. Gera um código e um link para avisar no WhatsApp.
-- "Meus agendamentos": busca pelo telefone, mostra próximos horários e histórico, e permite cancelar respeitando a antecedência mínima.
+- "Meus agendamentos": busca pelo telefone, mostra próximos horários e histórico, e permite cancelar com o código da reserva, respeitando a antecedência mínima.
 
 **Painel**
 - Agenda por dia ou por semana, com indicadores (agendamentos, concluídos, faturado, próximo cliente), filtro por status e as ações concluir, cancelar, reabrir e WhatsApp.
