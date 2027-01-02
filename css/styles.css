@@ -2603,3 +2603,250 @@ textarea.input {
     grid-column: auto;
   }
 }
+
+/* ==========================================================================
+   Ajustes do celular
+   Ficam no fim, depois das regras-base, e não alteram o computador.
+   ========================================================================== */
+
+/* Até 899px: telas com a barra de navegação inferior */
+@media (max-width: 899px) {
+  /* Ao rolar até um elemento, não deixa o topo fixo nem a barra inferior cobri-lo */
+  .site-main {
+    scroll-margin-top: 60px;
+  }
+  .step-actions .btn {
+    scroll-margin-bottom: calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom));
+  }
+
+  /* Áreas de toque de pelo menos 44px */
+  .icon-btn {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+  }
+  .btn--sm,
+  .input--sm,
+  .chip,
+  .segmented button {
+    min-height: 44px;
+  }
+  .input--sm {
+    font-size: 16px; /* evita zoom no iOS */
+  }
+  .contact-link,
+  .site-footer__list a,
+  .site-footer__admin {
+    min-height: 44px;
+  }
+
+  .tabbar__item {
+    position: relative;
+  }
+  .tabbar__item.is-active::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    width: 28px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--accent);
+  }
+
+  .modal {
+    max-height: 92dvh;
+  }
+
+  /* Horários: os campos encolhem em vez de estourar a tela */
+  .hours-row__fields label {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+  .hours-row__fields .input {
+    min-width: 0;
+    padding-inline: 8px;
+  }
+}
+
+/* Tablets estreitos: quatro campos de horário por linha não cabem */
+@media (min-width: 600px) and (max-width: 699px) {
+  .hours-row__fields {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Até 599px: celulares */
+@media (max-width: 599px) {
+  /* Início: foto mais baixa para o botão de agendar caber na primeira tela */
+  .hero {
+    padding-bottom: 28px;
+  }
+  .hero__media {
+    height: min(50vh, 420px);
+  }
+  .section__head .link-arrow {
+    flex-shrink: 0;
+    min-height: 44px;
+    margin-bottom: -10px;
+  }
+
+  /* Cartão de serviço: preço e botão na mesma linha */
+  .service-card {
+    position: relative;
+  }
+  .service-card__meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    min-height: 44px;
+    padding-right: 92px;
+  }
+  .service-card > .btn {
+    position: absolute;
+    right: 0; /* relativo à área da grade, que já desconta o padding do cartão */
+    bottom: 16px;
+    padding: 6px 13px;
+  }
+
+  .avail-day__slots {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .slot-chip {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 6px 2px;
+  }
+
+  .site-footer {
+    margin-top: 40px;
+    padding: 28px 0;
+  }
+  .site-footer__inner {
+    gap: 8px;
+  }
+  .site-footer__list {
+    gap: 0;
+  }
+
+  /* Agendamento */
+  .stepper__btn {
+    padding: 8px 0;
+  }
+  .stepper__label {
+    font-size: 11px;
+  }
+  .booking__main {
+    padding: 16px 14px;
+  }
+  .choice {
+    padding: 12px;
+  }
+  .step-actions {
+    flex-wrap: wrap-reverse;
+  }
+  .step-actions .btn,
+  .step-actions .btn:last-child {
+    flex: 1;
+    max-width: none;
+  }
+  /* "Confirmar agendamento" ocupa a linha toda, com "Voltar" embaixo */
+  .step-actions .btn--lg:last-child {
+    flex-basis: 100%;
+    padding-inline: 12px;
+    letter-spacing: 0.04em;
+  }
+  .review > div {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+
+  .appt-card__actions .btn {
+    flex: 1;
+  }
+
+  /* Painel */
+  .stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-head .btn--accent,
+  .card__actions .btn,
+  .modal__actions .btn {
+    flex: 1 1 auto;
+  }
+  .card__actions .btn,
+  .modal__actions .btn {
+    padding-inline: 12px;
+    white-space: normal;
+  }
+  /* Barbearia: respiro entre os campos que ficam fora da grade */
+  .form-grid + .field,
+  .card > .field + .field {
+    margin-top: 14px;
+  }
+  .segmented,
+  .date-nav {
+    width: 100%;
+  }
+  .segmented button {
+    flex: 1;
+  }
+  .date-nav .input {
+    flex: 1;
+    min-width: 0;
+  }
+  .toolbar > select.input {
+    width: 100%;
+  }
+  /* Filtros rolam até a borda da tela */
+  .chips {
+    width: auto;
+    margin: 0 -16px;
+    padding: 0 16px 2px;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Agenda: status na linha das ações, para o nome e o serviço caberem inteiros */
+  .agenda-row__actions {
+    min-height: 44px;
+  }
+  .agenda-row .badge {
+    position: absolute;
+    left: 12px;
+    bottom: 22px;
+  }
+
+  /* Serviços: interruptor na linha das ações, descrição inteira */
+  .svc-admin {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .svc-admin__body small {
+    white-space: normal;
+  }
+  .svc-admin__actions {
+    grid-column: auto;
+  }
+}
+
+/* Até 359px: celulares muito estreitos */
+@media (max-width: 359px) {
+  .step-actions .btn--lg:last-child {
+    letter-spacing: 0;
+  }
+  .date-nav {
+    flex-wrap: wrap;
+  }
+  .date-nav .btn {
+    flex: 1;
+  }
+  .date-nav .input {
+    flex-basis: 100%;
+  }
+  /* Tocar no campo já abre o seletor; o ícone só rouba espaço do horário */
+  .hours-row__fields .input::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+}

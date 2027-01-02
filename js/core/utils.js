@@ -104,9 +104,8 @@ SG.utils = (() => {
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   const shortCode = () => {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    let out = '';
-    for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
-    return out;
+    // O código autoriza o cancelamento, então precisa ser imprevisível. 32 letras dividem 256 sem sobra.
+    return Array.from(crypto.getRandomValues(new Uint8Array(6)), (n) => chars[n % chars.length]).join('');
   };
 
   /* ---------- Template seguro ---------- */
