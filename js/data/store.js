@@ -33,6 +33,12 @@ SG.store = (() => {
     Object.entries(SG.seed.OLD_CONTACTS).forEach(([key, old]) => {
       if (state.settings[key] === old) state.settings[key] = defaults[key];
     });
+    // Dados de quando havia Facebook: remove o campo e, só nessa vez, preenche o Instagram vazio.
+    if ('facebook' in state.settings) {
+      delete state.settings.facebook;
+      if (!state.settings.instagram) state.settings.instagram = defaults.instagram;
+      persist();
+    }
     saved = JSON.stringify(state);
   }
 

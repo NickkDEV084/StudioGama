@@ -52,3 +52,31 @@ test('os testes das regras de horário passam', async ({ page }) => {
   expect(resultados.filter((r) => r.situacao !== 'passou')).toEqual([]);
   expect(total.passou).toBeGreaterThan(0);
 });
+
+test('o site mostra só o Instagram como rede social e atualiza dados já salvos', async ({ site }) => {
+  const insta = site.locator('.contact-links a[href="https://instagram.com/ogamaestudio"]');
+  const salvar = (mudancas) =>
+    site.evaluate((m) => {
+      const dados = JSON.parse(localStorage.getItem('studiogama:data'));
+      Object.assign(dados.settings, m);
+      localStorage.setItem('studiogama:data', JSON.stringify(dados));
+    }, mudancas);
+  await expect(insta).toBeVisible();
+
+  // Navegador que abriu o site quando os contatos estavam escondidos.
+  await salvar({ instagram: '', facebook: 'pagina-antiga', email: 'editado@exemplo.com' });
+  await site.reload();
+  await expect(insta).toBeVisible();
+  await expect(site.locator('a[href*="facebook"]')).toHaveCount(0);
+  await expect(site.getByText('editado@exemplo.com')).toBeVisible();
+
+  // Depois disso, apagar o Instagram no painel continua valendo.
+  await salvar({ instagram: '' });
+  await site.reload();
+  await expect(site.locator('.contact-links')).toBeVisible();
+  await expect(site.locator('a[href*="instagram"]')).toHaveCount(0);
+
+  await entrarNoPainel(site, '/admin/barbearia');
+  await expect(site.getByLabel('Instagram')).toBeVisible();
+  await expect(site.getByLabel('Facebook')).toHaveCount(0);
+});

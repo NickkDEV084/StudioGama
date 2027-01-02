@@ -47,7 +47,6 @@ SG.views.adminSettings = (() => {
               ${field('whatsapp', 'WhatsApp', s.whatsapp, 'type="tel" inputmode="tel" data-phone', 'Recebe as mensagens de confirmação dos clientes.')}
               ${field('email', 'E-mail', s.email, 'type="email"')}
               ${field('instagram', 'Instagram', s.instagram, 'placeholder="usuario (sem @)"')}
-              ${field('facebook', 'Facebook', s.facebook, 'placeholder="nome da página"')}
             </div>
             <div class="card__actions"><button class="btn btn--primary" type="submit">${icon('check')} Salvar informações</button></div>
           </form>

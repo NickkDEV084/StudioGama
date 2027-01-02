@@ -147,7 +147,6 @@ SG.views.home = (() => {
             ${s.phone ? html`<a class="contact-link" href="tel:${SG.utils.digits(s.phone)}">${icon('phone')} ${s.phone}</a>` : ''}
             ${s.email ? html`<a class="contact-link" href="mailto:${s.email}">${icon('mail')} ${s.email}</a>` : ''}
             ${s.instagram ? html`<a class="contact-link" href="https://instagram.com/${s.instagram}" target="_blank" rel="noopener">${icon('instagram')} @${s.instagram}</a>` : ''}
-            ${s.facebook ? html`<a class="contact-link" href="https://facebook.com/${s.facebook}" target="_blank" rel="noopener">${icon('facebook')} /${s.facebook}</a>` : ''}
           </div>
         </div>
       </section>`.value;

@@ -24,7 +24,7 @@ A aplicação já abre com dados de exemplo: 6 serviços, horário de funcioname
 - Clientes: lista montada a partir do histórico, com busca, ordenação, visitas, total gasto e histórico individual.
 - Serviços: criar, editar, ativar/desativar e remover.
 - Horários: expediente semanal com pausa, bloqueios (dia inteiro ou intervalo, com aviso de conflito) e regras do agendamento online.
-- Barbearia: endereço, contato e redes sociais, troca de PIN, backup em JSON e restauração dos dados de demonstração.
+- Barbearia: endereço, contato e Instagram, troca de PIN, backup em JSON e restauração dos dados de demonstração.
 
 ## Estrutura
 
@@ -74,7 +74,7 @@ npm run relatorio    # abre o relatório com as imagens das falhas
 
 ## Limitações do MVP
 
-- Só o WhatsApp está confirmado. Endereço, telefone, e-mail e redes sociais ficam escondidos até serem preenchidos no painel (Barbearia) ou em `js/data/seed.js`.
+- Só o WhatsApp e o Instagram estão confirmados. Endereço, telefone e e-mail ficam escondidos até serem preenchidos no painel (Barbearia) ou em `js/data/seed.js`.
 - Os dados ficam no navegador (localStorage). Cada dispositivo tem a sua própria base.
 - O PIN só protege a interface: não há autenticação real no servidor. Ele trava por 30 s após 5 erros seguidos (até 5 min), a sessão termina após 30 min sem uso ou quando o PIN é trocado, e o backup sai sem o PIN. Mesmo assim, quem abre as ferramentas do navegador alcança os dados locais.
 - Para produção, o caminho seria trocar `js/data/store.js` por uma API, mantendo as mesmas funções.

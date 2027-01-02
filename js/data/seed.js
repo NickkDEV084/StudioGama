@@ -20,8 +20,7 @@ SG.seed = (() => {
     phone: '',
     whatsapp: '(81) 98469-0813',
     email: '',
-    instagram: '',
-    facebook: '',
+    instagram: 'ogamaestudio',
     adminPin: '1234',
     slotInterval: 30, // minutos entre horários ofertados
     bookingWindowDays: 21, // até quantos dias à frente o cliente pode agendar
@@ -35,8 +34,6 @@ SG.seed = (() => {
     phone: '(11) 3456-7890',
     whatsapp: '(11) 98765-4321',
     email: 'contato@studiogama.com.br',
-    instagram: 'ogamaestudio',
-    facebook: 'studiogamabarbearia',
   };
 
   const services = () => [
