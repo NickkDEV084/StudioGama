@@ -92,9 +92,9 @@ SG.views.adminSettings = (() => {
     pin.addEventListener('submit', (e) => {
       e.preventDefault();
       const { current, next } = formToObject(pin);
-      if (current !== String(SG.store.getSettings().adminPin)) return SG.ui.toast('PIN atual incorreto.', 'error');
       if (!/^\d{4,8}$/.test(next)) return SG.ui.toast('O novo PIN deve ter de 4 a 8 números.', 'error');
-      SG.store.updateSettings({ adminPin: next });
+      const result = SG.auth.changePin(current, next);
+      if (!result.ok) return SG.ui.toast(result.message, 'error');
       SG.ui.toast('PIN alterado.');
     });
 

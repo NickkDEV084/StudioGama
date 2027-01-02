@@ -9,7 +9,11 @@ SG.store = (() => {
   const KEY = 'studiogama:data';
   const { uid, shortCode, digits, formatPhone, todayISO, isPast } = SG.utils;
   const listeners = new Set();
+  const saveErrorListeners = new Set();
   let state = null;
+  let saved = null; // último estado bom, para desfazer uma gravação que falhou
+  /** Tamanho máximo dos textos digitados em um agendamento. */
+  const LIMITS = { name: 80, notes: 300 };
 
   /* ---------- Persistência ---------- */
   function load() {
@@ -23,26 +27,45 @@ SG.store = (() => {
       persist();
     }
     // Garante novas chaves de configuração em dados antigos.
-    state.settings = { ...SG.seed.create().settings, ...state.settings };
+    const defaults = SG.seed.create().settings;
+    state.settings = { ...defaults, ...state.settings };
+    // Troca só os contatos fictícios antigos; o que foi editado no painel fica como está.
+    Object.entries(SG.seed.OLD_CONTACTS).forEach(([key, old]) => {
+      if (state.settings[key] === old) state.settings[key] = defaults[key];
+    });
+    saved = JSON.stringify(state);
   }
 
   function persist() {
     try {
-      localStorage.setItem(KEY, JSON.stringify(state));
+      const json = JSON.stringify(state);
+      localStorage.setItem(KEY, json);
+      saved = json;
+      return true;
     } catch (e) {
       console.error('Não foi possível salvar os dados', e);
+      return false;
     }
   }
 
+  /** Salva e avisa as telas. Se a gravação falhar, desfaz a mudança e lança um erro. */
   function commit() {
-    persist();
+    const ok = persist();
+    if (!ok) state = JSON.parse(saved);
     listeners.forEach((fn) => fn(state));
+    if (!ok) {
+      const error = new Error('Não foi possível salvar: o armazenamento deste navegador está cheio ou bloqueado.');
+      saveErrorListeners.forEach((fn) => fn(error));
+      throw error;
+    }
   }
 
   const subscribe = (fn) => {
     listeners.add(fn);
     return () => listeners.delete(fn);
   };
+
+  const onSaveError = (fn) => saveErrorListeners.add(fn);
 
   // Sincroniza entre abas abertas (ex.: cliente e painel lado a lado).
   window.addEventListener('storage', (e) => {
@@ -134,7 +157,9 @@ SG.store = (() => {
   function createAppointment({ serviceId, date, time, clientName, clientPhone, notes = '', source = 'online' }) {
     const svc = getService(serviceId);
     if (!svc) throw new Error('Serviço não encontrado.');
-    if (!clientName || clientName.length < 2) throw new Error('Informe seu nome.');
+    if (!clientName || clientName.trim().length < 2) throw new Error('Informe seu nome.');
+    if (clientName.length > LIMITS.name) throw new Error(`O nome pode ter até ${LIMITS.name} caracteres.`);
+    if (notes.length > LIMITS.notes) throw new Error(`As observações podem ter até ${LIMITS.notes} caracteres.`);
     if (!SG.utils.isValidPhone(clientPhone)) throw new Error('Informe um telefone válido com DDD.');
     const ignoreAdvance = source !== 'online';
     if (!SG.availability.isSlotAvailable(date, time, svc.duration, { ignoreAdvance })) {
@@ -184,11 +209,15 @@ SG.store = (() => {
     return SG.utils.minutesUntil(appt.date, appt.time) >= limit;
   }
 
-  function cancelByClient(id, phone) {
+  /** Exige o código da reserva: o telefone de outra pessoa é fácil de descobrir. */
+  function cancelByClient(id, phone, code) {
     const appt = getAppointment(id);
     if (!appt || digits(appt.clientPhone) !== digits(phone)) throw new Error('Agendamento não encontrado.');
     if (!canClientCancel(appt)) {
       throw new Error(`Cancelamentos online só até ${state.settings.cancelMinHours}h antes. Fale conosco pelo WhatsApp.`);
+    }
+    if (String(code || '').trim().toUpperCase() !== appt.code) {
+      throw new Error('Código incorreto. Confira o código recebido ao agendar.');
     }
     return setStatus(id, 'cancelled', { cancelledBy: 'client' });
   }
@@ -228,7 +257,11 @@ SG.store = (() => {
   }
 
   /* ---------- Utilitários de dados ---------- */
-  const exportData = () => JSON.stringify(state, null, 2);
+  /** Backup sem o PIN, porque o arquivo costuma ser enviado ou guardado fora do aparelho. */
+  const exportData = () => {
+    const { adminPin, pinChangedAt, ...settings } = state.settings;
+    return JSON.stringify({ ...state, settings }, null, 2);
+  };
   const reset = () => {
     state = SG.seed.create();
     commit();
@@ -237,7 +270,9 @@ SG.store = (() => {
   load();
 
   return {
+    LIMITS,
     subscribe,
+    onSaveError,
     getSettings,
     updateSettings,
     getServices,

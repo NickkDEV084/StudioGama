@@ -32,8 +32,9 @@ SG.views.booking = (() => {
     st = {
       step: svc ? 2 : 1,
       serviceId: svc ? svc.id : null,
-      date: query.data || null,
-      time: query.hora || null,
+      // Vêm do link: só valem no formato certo, para não exibir texto de terceiros.
+      date: /^\d{4}-\d{2}-\d{2}$/.test(query.data) ? query.data : null,
+      time: /^\d{2}:\d{2}$/.test(query.hora) ? query.hora : null,
       name: me.name || '',
       phone: me.phone || '',
       notes: '',
@@ -140,7 +141,7 @@ SG.views.booking = (() => {
       <form class="form" id="details-form" novalidate>
         <label class="field">
           <span class="field__label">Nome</span>
-          <input class="input" name="name" autocomplete="name" placeholder="Como podemos te chamar?" value="${st.name}" required minlength="2" />
+          <input class="input" name="name" autocomplete="name" placeholder="Como podemos te chamar?" value="${st.name}" required minlength="2" maxlength="${SG.store.LIMITS.name}" />
         </label>
         <label class="field">
           <span class="field__label">Telefone / WhatsApp</span>
@@ -149,7 +150,7 @@ SG.views.booking = (() => {
         </label>
         <label class="field">
           <span class="field__label">Observações <em>(opcional)</em></span>
-          <textarea class="input" name="notes" rows="2" placeholder="Ex.: quero tirar a barba toda">${st.notes}</textarea>
+          <textarea class="input" name="notes" rows="2" maxlength="${SG.store.LIMITS.notes}" placeholder="Ex.: quero tirar a barba toda">${st.notes}</textarea>
         </label>
         ${st.error ? html`<p class="form-error">${icon('alert')} ${st.error}</p>` : ''}
         <div class="step-actions">
@@ -196,8 +197,9 @@ SG.views.booking = (() => {
           <div class="ticket__row"><span>Data</span><strong>${formatDateLong(a.date)}</strong></div>
           <div class="ticket__row"><span>Horário</span><strong>${a.time}</strong></div>
           <div class="ticket__row"><span>Valor</span><strong>${money(a.price)}</strong></div>
-          <div class="ticket__row"><span>Local</span><strong>${s.address}</strong></div>
+          ${s.address ? html`<div class="ticket__row"><span>Local</span><strong>${s.address}</strong></div>` : ''}
         </div>
+        <p class="muted small">Guarde o código: ele é pedido para cancelar pelo site.</p>
         <div class="success__actions">
           ${s.whatsapp ? html`<a class="btn btn--whatsapp" href="${whatsappLink(s.whatsapp, msg)}" target="_blank" rel="noopener">${icon('whatsapp')} Avisar no WhatsApp</a>` : ''}
           <a class="btn btn--ghost" href="#/meus-agendamentos">Ver meus agendamentos</a>
@@ -315,9 +317,15 @@ SG.views.booking = (() => {
             clientPhone: st.phone,
             notes: st.notes,
           });
-          localStorage.setItem(CLIENT_KEY, JSON.stringify({ name: st.name, phone: st.phone }));
+          try {
+            localStorage.setItem(CLIENT_KEY, JSON.stringify({ name: st.name, phone: st.phone }));
+          } catch (e) {
+            // Lembrar os dados é só conveniência: a reserva já foi salva.
+          }
           st.result = appt;
           go(5);
+          // Salvar redesenha a tela e restaura a rolagem antiga; volta ao topo depois disso.
+          setTimeout(() => rootEl.scrollIntoView({ behavior: 'smooth', block: 'start' }));
           SG.ui.toast('Horário reservado com sucesso!');
         } catch (err) {
           st.time = null;

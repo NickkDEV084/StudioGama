@@ -1,0 +1,38 @@
+name: Testes do site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch: # botão "Run workflow" na aba Actions
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    name: Computador, celular, iPhone e Firefox
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: tests/navegador
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit firefox
+      - run: npm run test:todos
+      - name: Guardar relatório com as imagens das falhas
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: relatorio-dos-testes
+          path: tests/navegador/relatorio
+          retention-days: 14
